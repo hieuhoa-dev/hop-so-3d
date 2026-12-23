@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Hộp số hành tinh 4:1</title>
+<meta name="claude:search" content="Bản vẽ kỹ thuật 3D tương tác của một hộp số hành tinh, nét mảnh đơn sắc kiểu blueprint. Trỏ vào từng chi tiết để xem kích thước, nét khuất, hình chiếu, mặt cắt A–A và công dụng; kéo để xoay, tách rời, cắt nửa và cho chạy. Interactive 3D exploded-view technical line drawing of a planetary gearbox.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Cal Sans";src:url(fonts/CalSansVF.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--paper:light-dark(#fafafa,#111213);--ink:light-dark(#0c0c0d,#f3f3f1);
+--mid:color-mix(in srgb,var(--ink) 68%,var(--paper));--rule:color-mix(in srgb,var(--ink) 14%,var(--paper));--tint:color-mix(in srgb,var(--ink) 6%,var(--paper))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Cal Sans",system-ui,sans-serif;font-variation-settings:"GEOM" 25;overflow-x:clip}
+h1,h2,p,dl,dd{margin:0;font-weight:400}
+main{display:grid;grid-template-columns:minmax(0,1fr) 384px;height:100%;min-height:640px}
+#stage{position:relative;overflow:hidden}
+#gl,#over{position:absolute;inset:0;width:100%;height:100%}
+#gl{touch-action:none;cursor:grab;outline-offset:-3px}#gl.on{cursor:pointer}#gl.drag{cursor:grabbing}
+#over{pointer-events:none}
+header{position:absolute;left:24px;top:20px;pointer-events:none;max-width:min(400px,70%)}
+h1{font-size:clamp(28px,3vw,40px);line-height:1.08;text-wrap:balance}
+header p{color:var(--mid);margin-top:8px;max-width:34ch}
+#bar{position:absolute;left:24px;right:24px;bottom:18px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;pointer-events:none}
+#bar>*{pointer-events:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+#bar button{height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:9px;background:var(--paper)}
+#bar button:hover{border-color:var(--mid)}
+#bar button[aria-pressed=true]{border-color:var(--ink);background:var(--tint)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+label{display:flex;align-items:center;gap:12px;height:44px;background:var(--paper)}
+input{appearance:none;width:170px;height:44px;background:linear-gradient(var(--mid),var(--mid)) center/100% 1px no-repeat;margin:0;cursor:pointer}
+input::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;border:1px solid var(--ink);background:var(--paper)}
+input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;border:1px solid var(--ink);background:var(--paper)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+aside{border-left:1px solid var(--rule);display:flex;flex-direction:column;overflow-y:auto;padding:16px 24px}
+#list{display:grid;margin:0 -10px 12px;padding:0;list-style:none}
+#list button{display:flex;gap:12px;width:100%;min-height:28px;align-items:center;padding:0 10px;border-radius:7px;text-align:left;font-size:15px}
+#list span:first-child{width:18px;color:var(--mid);text-align:right;font-variant-numeric:tabular-nums}
+#list span:last-child{margin-left:auto;color:var(--mid)}
+#list button.on{background:var(--tint)}#list button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ink)}
+#info{border-top:1px solid var(--rule);padding-top:16px}
+h2{font-size:22px;line-height:1.2}
+#fig{display:block;width:100%;height:auto;margin:8px 0}
+#info p{font-size:15px;color:var(--mid)}
+dl{margin-top:12px;font-size:15px}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-top:1px solid var(--rule)}dt{color:var(--mid)}dd{text-align:right}
+small{display:block;font-size:13px;color:var(--mid);margin-top:auto;padding-top:16px}small a{color:inherit}
+svg text{fill:var(--ink);stroke:none;font-size:11px}
+#over text{font-size:13px;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.p{fill:none;stroke:var(--ink)}.s{fill:none;stroke:var(--ink);opacity:.36}.d{fill:none;stroke:var(--ink);opacity:.6}.h{fill:none;stroke:var(--ink);opacity:.24}.c{fill:none;stroke:var(--ink);opacity:.34;stroke-dasharray:8 3 1 3}
+#err{position:absolute;inset:40% 24px auto;text-align:center}
+@media(max-width:1000px){main{display:block;height:auto}#stage{height:min(74svh,680px);min-height:500px}
+aside{border:0;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 24px;overflow:visible}#list button{min-height:44px}#info{border:0;padding:0}small{grid-column:1/-1}}
+@media(max-width:620px){header{left:16px;top:14px}#bar{left:16px;right:16px;bottom:12px}#bar label{flex:1 1 100%}input{flex:1}aside{display:flex;padding:16px}#info{order:-1;padding-bottom:16px}header p{font-size:14px}#bar button{padding:0 11px;font-size:15px}}
+</style></head><body>
+<main>
+<section id="stage" aria-label="Bản vẽ 3D">
+<canvas id="gl" tabindex="0" role="img" aria-label="Hộp số hành tinh vẽ nét 3D. Phím mũi tên để xoay, dấu cộng và trừ để phóng to thu nhỏ."></canvas>
+<svg id="over" aria-hidden="true"></svg>
+<header><h1>Hộp số hành tinh 4:1</h1><p>Trỏ hoặc chạm vào một chi tiết để xem kích thước và mặt cắt. Kéo để xoay.</p></header>
+<div id="bar">
+<label for="ex">Tách rời <input id="ex" type="range" min="0" max="100" value="100"></label>
+<div class="btns"><button id="cut" aria-pressed="false">Cắt nửa</button><button id="run" aria-pressed="true">Chạy</button><button id="reset">Đặt lại</button></div>
+</div>
+</section>
+<aside>
+<ol id="list"></ol>
+<section id="info" aria-live="polite"></section>
+<small>Đơn vị mm, phép chiếu song song. Mẫu minh hoạ, chưa tính bền để chế tạo. Phong cách nét theo <a href="https://github.com/pasqualevitiello/plotter">Plotter</a>, chữ Cal Sans.</small>
+</aside>
+</main>
+<script src="geometry.js"></script><script src="parts.js"></script><script src="viewer.js"></script>
+</body></html>
