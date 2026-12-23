@@ -246,7 +246,8 @@ let raf = 0, last = 0, warm = 0, mouse = null;
 const wake = () => { warm = 3; if (!raf) raf = requestAnimationFrame(tick); };
 function tick(t) {
   raf = 0; const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; let busy = false;
-  if (mouse) { S.hover = pick(...mouse); mouse = null; cv.classList.toggle("on", S.hover >= 0); info(); }
+  if (mouse) { const m = mouse; mouse = null; view(); S.hover = pick(...m); // cần khung nhìn trước khi dò, kể cả ở khung hình đầu tiên
+    cv.classList.toggle("on", S.hover >= 0); info(); }
   const act = active();
   if (S.run) { S.th += dt * (act >= 0 ? .35 : .9); busy = true; }
   const ease = calm ? 1 : 1 - Math.exp(-dt * 9), near = (v, to) => Math.abs(to - v) < .002 ? to : (busy = true, v + (to - v) * ease);
