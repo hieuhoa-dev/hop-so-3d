@@ -2,6 +2,27 @@
 
 Bản vẽ kỹ thuật 3D tương tác của một hộp số hành tinh 4:1. Trỏ vào từng chi tiết để xem kích thước, nét khuất, hình chiếu và mặt cắt A–A.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/tach-roi-dark.png">
+  <img src="images/tach-roi-light.png" alt="Hộp số hành tinh ở trạng thái tách rời, mười loại chi tiết được đánh số">
+</picture>
+
+## Xem từng chi tiết
+
+Trỏ vào một chi tiết thì phần còn lại mờ đi, kích thước hiện trên hình và mặt cắt hiện ở bảng bên.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/chi-tiet-dark.png">
+  <img src="images/chi-tiet-light.png" alt="Bánh răng hành tinh được làm nổi, kèm kích thước, hình chiếu và mặt cắt A–A">
+</picture>
+
+## Cắt nửa
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/mat-cat-dark.png">
+  <img src="images/mat-cat-light.png" alt="Hộp số đã lắp, cắt dọc trục để thấy bánh răng, ổ bi và trục bên trong">
+</picture>
+
 ## Mở trang
 
 Mở `index.html` bằng trình duyệt có WebGL2. Không cần cài đặt hay build, không dùng thư viện ngoài.
